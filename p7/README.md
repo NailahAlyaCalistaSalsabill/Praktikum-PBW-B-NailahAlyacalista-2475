@@ -43,7 +43,7 @@ Baris query `SELECT` terdapat pada file `models/mahasiswaModel.php` di dalam met
 $query = mysqli_query($this->koneksi,
     "SELECT * FROM mahasiswa"
 );
-
+```
 2. Mengubah Judul Tabel pada View (Daftar Mahasiswa Aktif)
 Pada file views/mahasiswa/index.php baris pertama, judul tabel diubah dari Data Mahasiswa menjadi Daftar Mahasiswa Aktif:
 
