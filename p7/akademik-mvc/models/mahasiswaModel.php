@@ -12,12 +12,12 @@ class mahasiswaModel{
 
     public function getAllMahasiswa(){
 
-    $query = mysqli_query(
-        $this->koneksi,
-        "SELECT * FROM mahasiswa"
-    );
+        $query = mysqli_query(
+            $this->koneksi,
+            "SELECT * FROM mahasiswa ORDER BY nama ASC"
+        );
 
-    return $query;
+        return $query;
     }
 }
 

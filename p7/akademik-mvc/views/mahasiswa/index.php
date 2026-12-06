@@ -1,4 +1,4 @@
-<h2>Data Mahasiswa</h2>
+<h2>Daftar Mahasiswa Aktif</h2>
 
 <table border="1" cellpadding="5">
     <tr>
@@ -19,6 +19,5 @@
         <td><?= $mhs['angkatan']?></td>
         <td><?= $mhs['ipk']?></td>
     </tr>
-    <?php }  ?> 
+    <?php } ?>
 </table>
-
