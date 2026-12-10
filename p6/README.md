@@ -9,16 +9,16 @@
 ## 1. Daftar File Program (10 File Proyek)
 
 Proyek sistem pengelolaan data mahasiswa ini terdiri dari 10 file utama dengan fungsi spesifik masing-masing:
-1. **`Koneksi.php`**: Menghubungkan skrip PHP ke database MySQL (`akademik`) menggunakan parameter host, user, password, dan port[cite: 25].
-2. **`Form.php`**: Templat formulir dasar HTML untuk input data mahasiswa secara polos/base code[cite: 33, 34].
-3. **`Create.php`**: Antarmuka form tambah data mahasiswa yang dirancang modern menggunakan kerangka Tailwind CSS[cite: 16, 17, 18, 19].
-4. **`Simpan.php`**: Skrip pemrosesan awal (base code) untuk memasukkan data dari form ke dalam database[cite: 35, 36].
-5. **`Store.php`**: Skrip pemrosesan penyimpanan data (metode POST) yang dilengkapi alert interaktif, validasi, dan prepared statements[cite: 37, 38, 45, 46, 47].
-6. **`Data.php`**: Skrip pengujian pengambilan dan penampilan data mentah dari tabel database[cite: 25].
-7. **`Index.php`**: Halaman utama dashboard yang menampilkan tabel data mahasiswa lengkap dengan fitur pencarian, badge IPK, dan styling Tailwind CSS[cite: 39, 40, 41, 42, 43, 44].
-8. **`Edit.php`**: Antarmuka form untuk mengubah data mahasiswa berdasarkan parameter NIM yang dipilih[cite: 27, 28, 29].
-9. **`Update.php`**: Skrip pemrosesan untuk menyimpan perubahan data mahasiswa yang telah diedit ke database[cite: 31, 32].
-10. **`Delete.php`**: Skrip fungsional untuk menghapus data mahasiswa dari database berdasarkan NIM[cite: 33, 34].
+1. **`Koneksi.php`**: Menghubungkan skrip PHP ke database MySQL (`akademik`) menggunakan parameter host, user, password, dan port
+2. **`Form.php`**: Templat formulir dasar HTML untuk input data mahasiswa secara polos/base code
+3. **`Create.php`**: Antarmuka form tambah data mahasiswa yang dirancang modern menggunakan kerangka Tailwind CSS
+4. **`Simpan.php`**: Skrip pemrosesan awal (base code) untuk memasukkan data dari form ke dalam database
+5. **`Store.php`**: Skrip pemrosesan penyimpanan data (metode POST) yang dilengkapi alert interaktif, validasi, dan prepared statements
+6. **`Data.php`**: Skrip pengujian pengambilan dan penampilan data mentah dari tabel database.
+7. **`Index.php`**: Halaman utama dashboard yang menampilkan tabel data mahasiswa lengkap dengan fitur pencarian, badge IPK, dan styling Tailwind CSS.
+8. **`Edit.php`**: Antarmuka form untuk mengubah data mahasiswa berdasarkan parameter NIM yang dipilih
+9. **`Update.php`**: Skrip pemrosesan untuk menyimpan perubahan data mahasiswa yang telah diedit ke database.
+10. **`Delete.php`**: Skrip fungsional untuk menghapus data mahasiswa dari database berdasarkan NIM.
 
 ---
 
@@ -26,10 +26,10 @@ Proyek sistem pengelolaan data mahasiswa ini terdiri dari 10 file utama dengan f
 
 | Komponen / Fitur | Sebelum Modifikasi (Base Code) | Sesudah Modifikasi (Updated Code) |
 | :--- | :--- | :--- |
-| **Antarmuka UI** | HTML Polos tanpa styling (`Form.php`, `Data.php`)[cite: 25, 33, 34] | Responsif & Modern menggunakan **Tailwind CSS** (`Create.php`, `Index.php`, `Edit.php`)[cite: 16, 30, 40, 41, 44] |
-| **Fitur Pencarian** | Tidak ada fitur pencarian data | Fitur **Search Bar** interaktif berdasarkan Nama atau NIM (`Index.php`)[cite: 39, 40, 44] |
-| **Visualisasi Data** | Menampilkan teks angka IPK polos | Fitur **Badge Predikat IPK** (Cum laude, Sangat Baik, Baik)[cite: 42, 44] |
-| **Keamanan & Validasi** | Kueri langsung rentan SQL Injection (`Simpan.php`)[cite: 35, 36] | Validasi Server-Side & Prepared Statements (`Store.php`, `Update.php`)[cite: 31, 45, 46, 47] |
+| **Antarmuka UI** | HTML Polos tanpa styling (`Form.php`, `Data.php`) | Responsif & Modern menggunakan **Tailwind CSS** (`Create.php`, `Index.php`, `Edit.php`) |
+| **Fitur Pencarian** | Tidak ada fitur pencarian data | Fitur **Search Bar** interaktif berdasarkan Nama atau NIM (`Index.php`) |
+| **Visualisasi Data** | Menampilkan teks angka IPK polos | Fitur **Badge Predikat IPK** (Cum laude, Sangat Baik, Baik) |
+| **Keamanan & Validasi** | Kueri langsung rentan SQL Injection (`Simpan.php`) | Validasi Server-Side & Prepared Statements (`Store.php`, `Update.php`) |
 
 ---
 
@@ -122,20 +122,20 @@ Proyek sistem pengelolaan data mahasiswa ini terdiri dari 10 file utama dengan f
 ## 4. Penjelasan 5 Bagian Kode Paling Penting
 
 1. **`$koneksi = mysqli_connect($host, $user, $password, $dbname, $port);`** (`Koneksi.php`)  
-   Membangun jembatan komunikasi antara skrip PHP dan database MySQL lokal[cite: 25].
+   Membangun jembatan komunikasi antara skrip PHP dan database MySQL lokal.
 2. **`$cari = isset($_GET['cari']) ? mysqli_real_escape_string($koneksi, $_GET['cari']) : '';`** (`Index.php`)  
-   Mengamankan string kata kunci pencarian yang dimasukkan oleh pengguna untuk mencegah celah keamanan[cite: 39].
+   Mengamankan string kata kunci pencarian yang dimasukkan oleh pengguna untuk mencegah celah keamanan.
 3. **`SELECT * FROM mahasiswa WHERE (nama LIKE '%$cari%' OR nim LIKE '%$cari%')`** (`Index.php`)  
-   Mencari record mahasiswa secara fleksibel berdasarkan kemiripan nama atau NIM[cite: 39].
+   Mencari record mahasiswa secara fleksibel berdasarkan kemiripan nama atau NIM.
 4. **`if ($data['ipk'] >= 3.50) { ... }`** (`Index.php`)  
-   Logika pengondisian untuk menentukan warna dan label badge predikat akademik mahasiswa secara otomatis[cite: 42].
+   Logika pengondisian untuk menentukan warna dan label badge predikat akademik mahasiswa secara otomatis.
 5. **`if (empty($nim) || empty($nama) || ...)`** (`Store.php`)  
-   Validasi server-side untuk memastikan tidak ada inputan kosong yang lolos masuk ke dalam database[cite: 45].
+   Validasi server-side untuk memastikan tidak ada inputan kosong yang lolos masuk ke dalam database.
 
 ---
 
 ## 5. Penanganan Error yang Pernah Terjadi
 
-* **Error:** Peringatan `Undefined array key` saat file diakses langsung tanpa parameter POST atau GET[cite: 27, 39].
-* **Penyebab:** Variabel parameter HTTP tidak terdefinisi di dalam URL/form jika halaman dipanggil tanpa melalui submit atau tautan navigasi[cite: 27, 39].
-* **Solusi:** Menggunakan fungsi `isset()` dan `empty()` untuk mengecek keberadaan variabel sebelum diproses di dalam kode PHP[cite: 39, 45].
+* **Error:** Peringatan `Undefined array key` saat file diakses langsung tanpa parameter POST atau GET.
+* **Penyebab:** Variabel parameter HTTP tidak terdefinisi di dalam URL/form jika halaman dipanggil tanpa melalui submit atau tautan navigasi.
+* **Solusi:** Menggunakan fungsi `isset()` dan `empty()` untuk mengecek keberadaan variabel sebelum diproses di dalam kode PHP.
